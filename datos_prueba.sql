@@ -1,6 +1,3 @@
--- Datos de prueba: 3 carreras y 15 estudiantes (Práctica Nro2, INF-133)
--- Ejecutar DESPUÉS de database.sql. Se puede ejecutar varias veces:
--- primero limpia las tablas y reinicia los AUTO_INCREMENT.
 USE academico;
 
 DELETE FROM estudiantes;

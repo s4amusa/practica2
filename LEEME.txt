@@ -1,0 +1,41 @@
+PRÁCTICA Nro2 - CRUD con Flask y dos tablas relacionadas (INF-133)
+=================================================================
+
+REQUISITOS
+- Python 3.10 o superior
+- XAMPP (Apache y MySQL)
+
+PASOS PARA EJECUTAR
+1. Abrir XAMPP e iniciar Apache y MySQL.
+2. Abrir phpMyAdmin (http://localhost/phpmyadmin), ir a "Importar" y subir
+   el archivo academico_completo.sql (crea la base "academico", las tablas y
+   carga 3 carreras y 15 estudiantes de prueba).
+   Alternativa: importar database.sql (solo estructura) y luego
+   datos_prueba.sql (solo datos).
+3. En la carpeta del proyecto crear y activar el entorno virtual:
+     Windows:      python -m venv venv
+                   venv\Scripts\activate
+     Linux / Mac:  python3 -m venv venv
+                   source venv/bin/activate
+4. Instalar dependencias:
+     pip install -r requirements.txt
+5. Ejecutar:
+     python app.py
+6. Abrir http://127.0.0.1:5000 en el navegador.
+
+CONEXIÓN A LA BASE DE DATOS
+Usuario root, sin contraseña, base "academico" (se cambia en db.py, variable CONFIG).
+
+ESTRUCTURA
+ app.py          Configuración de Flask, rutas y validaciones
+ db.py           Conexión y todas las consultas SQL (con cursor y parámetros)
+ templates/      Plantillas HTML (Bootstrap 5)
+ database.sql    Script de creación de la base y las tablas
+ datos_prueba.sql  3 carreras y 15 estudiantes de prueba
+ academico_completo.sql  Estructura + datos en un solo archivo
+
+Apellidos RODRIGUEZ ALIAGA
+Nombres SAMUEL BENJAMIN
+Paralelo B
+CI 14041131
+Fecha 30/11/2026
