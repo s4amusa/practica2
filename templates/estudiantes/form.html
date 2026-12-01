@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar' if editando else 'Nuevo' }} estudiante{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">{{ 'Editar' if editando else 'Nuevo' }} estudiante</h1>
+<form method="post" class="col-md-6" novalidate>
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre *</label>
+    <input type="text" class="form-control" id="nombre" name="nombre" maxlength="80" value="{{ datos.nombre }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="apellido" class="form-label">Apellido *</label>
+    <input type="text" class="form-control" id="apellido" name="apellido" maxlength="80" value="{{ datos.apellido }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="correo" class="form-label">Correo *</label>
+    <input type="text" class="form-control" id="correo" name="correo" maxlength="120" value="{{ datos.correo }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="carrera_id" class="form-label">Carrera *</label>
+    <select class="form-select" id="carrera_id" name="carrera_id" required>
+      <option value="">-- Seleccione --</option>
+      {% for c in carreras %}
+      <option value="{{ c.id }}" {{ 'selected' if datos.carrera_id|string == c.id|string }}>{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

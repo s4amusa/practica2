@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar' if editando else 'Nueva' }} carrera{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">{{ 'Editar' if editando else 'Nueva' }} carrera</h1>
+<form method="post" class="col-md-6" novalidate>
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre *</label>
+    <input type="text" class="form-control" id="nombre" name="nombre" maxlength="100"
+           value="{{ datos.nombre }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="descripcion" class="form-label">Descripción</label>
+    <input type="text" class="form-control" id="descripcion" name="descripcion" maxlength="255"
+           value="{{ datos.descripcion }}">
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('listar_carreras') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
